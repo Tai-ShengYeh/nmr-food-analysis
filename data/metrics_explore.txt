@@ -1,0 +1,6 @@
+n_wines=40
+n_ppm_raw=8712
+n_buckets=138
+ppm_min=0.50
+ppm_max=6.00
+ethanol_range=11.19..14.54

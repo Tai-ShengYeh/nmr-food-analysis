@@ -1,0 +1,5 @@
+# PCA (bucket+area-norm+center)
+PC1_var=78.48%  cum=78.48%
+PC2_var=11.37%  cum=89.85%
+PC3_var=5.80%  cum=95.65%
+PC4_var=2.78%  cum=98.44%

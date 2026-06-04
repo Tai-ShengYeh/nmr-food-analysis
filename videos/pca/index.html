@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>白酒 NMR PCA 教學影片</title>
+<script>window.onerror=function(m,s,l,c,e){console.error("SYNTAX ERROR:",m,"at",s,"line",l);return false;};</script>
+<style>
+  @font-face{font-family:'GenSeki TW';src:url('assets/fonts/GenSekiGothic2TW-M.otf') format('opentype');font-weight:500;font-display:block;}
+  @font-face{font-family:'GenSeki TW';src:url('assets/fonts/GenSekiGothic2TW-B.otf') format('opentype');font-weight:700;font-display:block;}
+  @font-face{font-family:'GenSeki TW';src:url('assets/fonts/GenSekiGothic2TW-H.otf') format('opentype');font-weight:900;font-display:block;}
+  :root{--paper:#FFFFFF;--paper2:#F2EDDC;--ink:#1A1A1A;--ink-soft:#4a4334;--teal:#0E7C7B;--coral:#E36414;--gold:#C8941F;--gold-lt:#FFDE7A;--cover:#119C9A;--line:#D9D2BE;--fs-title:64px;--fs-hero:clamp(82px,6.8vw,130px);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:100%;height:100%;background:var(--ink);color:var(--ink);font-family:'GenSeki TW',sans-serif;overflow:hidden;user-select:none;}
+  svg g{transform-box:fill-box;transform-origin:center;}
+  .stage{position:fixed;inset:0;}
+  .slide{position:absolute;inset:0;opacity:0;padding:64px 90px 150px;background:var(--paper);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;transition:opacity .6s ease-in-out;pointer-events:none;z-index:1;}
+  .slide.active{opacity:1;pointer-events:auto;z-index:2;}
+  .slide.cover{background:var(--cover);color:#fff;align-items:center;justify-content:center;text-align:center;padding:80px;}
+  .slide-title{font-weight:900;font-size:var(--fs-title);color:var(--ink);line-height:1.12;border-left:12px solid var(--teal);padding-left:26px;margin-bottom:10px;}
+  .kick{font-weight:900;font-size:24px;letter-spacing:.12em;color:var(--coral);margin-bottom:8px;padding-left:28px;}
+  .chapter-chip{position:absolute;top:34px;right:40px;font-size:20px;font-weight:700;color:rgba(26,26,26,.5);z-index:5;}
+  .chapter-chip span{background:var(--teal);color:#fff;padding:3px 12px;border-radius:5px;font-weight:900;margin-right:8px;}
+  .slide.cover .chapter-chip{color:rgba(255,255,255,.7);} .slide.cover .chapter-chip span{background:rgba(255,255,255,.18);}
+  .progress-bar{position:absolute;left:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--teal),var(--gold-lt));width:0%;transition:width .1s linear;z-index:99;}
+  .subtitle-container{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);width:86%;max-width:1560px;padding:14px 30px;border-radius:12px;background:rgba(26,26,26,.92);color:#fff;font-weight:700;font-size:30px;line-height:1.4;text-align:center;z-index:90;}
+  .content-area{width:100%;flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;}
+  .cover h1{font-weight:900;font-size:var(--fs-hero);line-height:1.16;} .cover .gold{color:var(--gold-lt);}
+  .cover .sub-l2{font-size:42px;color:rgba(255,255,255,.92);margin-top:24px;font-weight:700;}
+  .cover .sig{margin-top:54px;font-size:24px;letter-spacing:.22em;color:rgba(255,255,255,.55);font-weight:700;}
+  .cover .uline{display:inline-block;height:10px;width:0;background:var(--gold-lt);border-radius:6px;margin-top:16px;transition:width 1s ease .3s;} .slide.cover.go .uline{width:300px;}
+  .anim{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1);} .slide.go .anim{opacity:1;transform:none;}
+  .pop{opacity:0;transform:scale(.6);transition:opacity .6s ease,transform .6s cubic-bezier(.175,.885,.32,1.275);} .slide.go .pop{opacity:1;transform:scale(1);}
+  .d1{transition-delay:.2s}.d2{transition-delay:.5s}.d3{transition-delay:.8s}.d4{transition-delay:1.1s}.d5{transition-delay:1.4s}.d6{transition-delay:1.7s}
+  .lead{font-size:32px;color:var(--ink-soft);line-height:1.5;max-width:560px;} .hl{color:var(--teal);font-weight:900;} .hlc{color:var(--coral);font-weight:900;}
+  .figpanel{background:var(--paper2);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 14px 40px rgba(14,124,123,.10);} .figpanel img{display:block;max-height:62vh;max-width:100%;border-radius:12px;}
+  .legend{display:flex;flex-direction:column;gap:18px;} .lchip{display:flex;align-items:center;gap:16px;background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:16px 22px;font-size:26px;font-weight:700;} .lchip .dot{width:22px;height:22px;border-radius:50%;flex:none;}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;width:94%;}
+  .card{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:30px 32px;border-top:10px solid var(--teal);} .card.coral{border-top-color:var(--coral);}
+  .card h4{font-size:34px;font-weight:900;color:var(--teal);margin-bottom:10px;} .card.coral h4{color:var(--coral);} .card p{font-size:26px;font-weight:700;color:var(--ink-soft);line-height:1.45;}
+  .bigchips{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;}
+  .bigchip{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:30px 40px;text-align:center;} .bigchip b{display:block;font-size:54px;font-weight:900;color:var(--coral);} .bigchip.teal b{color:var(--teal);} .bigchip span{font-size:28px;font-weight:700;color:var(--ink-soft);}
+  .formula{font-size:118px;font-weight:900;color:var(--ink);} .formula .t{color:var(--teal);} .formula .p{color:var(--coral);}
+  .fnote{display:flex;gap:50px;margin-top:40px;justify-content:center;} .fnote div{font-size:30px;font-weight:700;color:var(--ink-soft);} .fnote b{font-weight:900;}
+  .draw{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.1s ease;} .slide.go .draw{stroke-dashoffset:0;} .draw.d4{transition-delay:1.1s}
+  .start-screen{position:fixed;inset:0;background:var(--cover);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:30px;}
+  .start-screen .title{font-weight:900;font-size:clamp(48px,5.4vw,100px);color:#fff;} .start-screen .title span{color:var(--gold-lt);} .start-screen .sub{color:rgba(255,255,255,.7);font-size:22px;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+<div class="start-screen" id="startScreen"><div class="title">白酒 NMR <span>PCA</span></div><div class="sub">核磁共振食品分析教學影片 · 點擊開始 · 約 5.5 分鐘</div></div>
+<div class="stage" id="stage">
+
+  <div class="slide cover slide-1" data-slide="1">
+    <div class="chapter-chip"><span>01</span> / 14 — 開場</div>
+    <h1>主成分分析 <span class="gold">PCA</span></h1>
+    <div class="uline"></div>
+    <div class="sub-l2">看見白酒 NMR 裡的化學位移指紋</div>
+  </div>
+
+  <div class="slide slide-2" data-slide="2">
+    <div class="chapter-chip"><span>02</span> / 14 — 情境</div>
+    <div class="kick">NMR 怎麼量到光譜</div>
+    <div class="slide-title">樣本 → 磁場 ¹H → 化學位移 ppm</div>
+    <div class="content-area">
+      <svg width="1500" height="380" viewBox="0 0 1500 380">
+        <g class="pop d1"><rect x="40" y="120" width="300" height="150" rx="18" fill="#F2EDDC" stroke="#D9D2BE" stroke-width="2"/><text x="190" y="195" text-anchor="middle" font-size="34" font-weight="900" fill="#1A1A1A" font-family="GenSeki TW">① 酒樣本</text><text x="190" y="238" text-anchor="middle" font-size="24" fill="#4a4334" font-family="GenSeki TW">40 支白酒</text></g>
+        <g class="pop d2"><text x="370" y="205" font-size="64" font-weight="900" fill="var(--coral)" font-family="GenSeki TW">→</text></g>
+        <g class="pop d3"><rect x="470" y="120" width="340" height="150" rx="18" fill="#F2EDDC" stroke="var(--teal)" stroke-width="3"/><text x="640" y="195" text-anchor="middle" font-size="34" font-weight="900" fill="var(--teal)" font-family="GenSeki TW">② 強磁場 ¹H</text><text x="640" y="238" text-anchor="middle" font-size="24" fill="#4a4334" font-family="GenSeki TW">氫核共振</text></g>
+        <g class="pop d4"><text x="840" y="205" font-size="64" font-weight="900" fill="var(--coral)" font-family="GenSeki TW">→</text></g>
+        <g class="pop d5"><rect x="940" y="120" width="500" height="150" rx="18" fill="#F2EDDC" stroke="#D9D2BE" stroke-width="2"/><text x="1190" y="190" text-anchor="middle" font-size="34" font-weight="900" fill="#1A1A1A" font-family="GenSeki TW">③ ppm 光譜</text><text x="1190" y="234" text-anchor="middle" font-size="24" fill="#4a4334" font-family="GenSeki TW">化學位移 × 訊號強度</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide slide-3" data-slide="3">
+    <div class="chapter-chip"><span>03</span> / 14 — 情境</div>
+    <div class="kick">8712 個點的難題</div>
+    <div class="slide-title">40 支白酒 × 8712 個 ppm 點</div>
+    <div class="content-area" style="gap:46px;">
+      <div class="figpanel anim d1"><img src="../../python/figures/nm01_raw_spectra.png" alt="raw"></div>
+      <div class="legend" style="max-width:380px;">
+        <div class="lchip pop d2"><b class="hlc" style="font-size:30px;">1.17 / 3.65 ppm</b></div>
+        <div class="lchip anim d3">乙醇大峰，幾乎蓋住其他訊號</div>
+        <div class="lchip anim d4">每支酒＝8712 維的一點</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-4" data-slide="4">
+    <div class="chapter-chip"><span>04</span> / 14 — 方法</div>
+    <div class="kick">兩步前處理</div>
+    <div class="slide-title">bucketing + 面積標準化</div>
+    <div class="content-area" style="gap:50px;">
+      <div class="figpanel anim d1"><img src="../../python/figures/nm02_buckets.png" alt="buckets"></div>
+      <div class="lead anim d2" style="max-width:480px;">
+        <b class="hl">① bucketing</b>：8712 點併成 138 個 0.04 ppm 寬的桶，消除峰位偏移。<br><br>
+        <b class="hlc">② 面積標準化</b>：每支酒總面積縮放成 100，消除濃度差異。
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-5" data-slide="5">
+    <div class="chapter-chip"><span>05</span> / 14 — 概念</div>
+    <div class="kick">PCA 的直覺</div>
+    <div class="slide-title">找出資料最分散的方向</div>
+    <div class="content-area">
+      <svg width="1100" height="470" viewBox="0 0 1100 470">
+        <g id="cloud"></g>
+        <defs><marker id="at" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="var(--teal)"/></marker>
+          <marker id="ac" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="var(--coral)"/></marker></defs>
+        <line class="draw d2" x1="250" y1="320" x2="820" y2="180" stroke="var(--teal)" stroke-width="8" marker-end="url(#at)"/>
+        <line class="draw d4" x1="520" y1="370" x2="430" y2="120" stroke="var(--coral)" stroke-width="7" marker-end="url(#ac)"/>
+        <g class="anim d3"><text x="828" y="175" font-size="30" font-weight="900" fill="var(--teal)" font-family="GenSeki TW">PC1 · 最大分散</text></g>
+        <g class="anim d5"><text x="300" y="110" font-size="28" font-weight="900" fill="var(--coral)" font-family="GenSeki TW">PC2 · 垂直次大</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide slide-6" data-slide="6">
+    <div class="chapter-chip"><span>06</span> / 14 — 機制</div>
+    <div class="kick">分數與負荷量</div>
+    <div class="slide-title">PCA 的數學</div>
+    <div class="content-area" style="flex-direction:column;">
+      <div class="formula anim d1">X ≈ <span class="t">T</span> · <span class="p">P<sup style="font-size:.5em">⊤</sup></span></div>
+      <div class="fnote"><div class="anim d2"><b class="hl">分數 T</b>＝每支酒的位置</div><div class="anim d3"><b class="hlc">負荷量 P</b>＝ppm 區如何組成方向</div></div>
+    </div>
+  </div>
+
+  <div class="slide slide-7" data-slide="7">
+    <div class="chapter-chip"><span>07</span> / 14 — 機制</div>
+    <div class="kick">要留幾個成分</div>
+    <div class="slide-title">陡坡圖：NMR 資訊高度集中</div>
+    <div class="content-area" style="gap:46px;">
+      <div class="figpanel anim d1"><img src="../../python/figures/nm03_pca_scree.png" alt="scree"></div>
+      <div class="legend" style="max-width:340px;">
+        <div class="lchip pop d2"><b class="hl" style="font-size:34px;">PC1 = 78.5%</b></div>
+        <div class="lchip pop d3"><b class="hlc" style="font-size:30px;">前 3 個 = 95.7%</b></div>
+        <div class="lchip anim d4">少數成分就描述幾乎全部</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-8" data-slide="8">
+    <div class="chapter-chip"><span>08</span> / 14 — 核心</div>
+    <div class="kick">分數圖：依蘋果酸著色</div>
+    <div class="slide-title">化學結構，自己說話</div>
+    <div class="content-area" style="gap:46px;">
+      <div class="figpanel anim d1"><img src="../../python/figures/nm04_pca_scores.png" alt="scores"></div>
+      <div class="legend" style="max-width:400px;">
+        <div class="lchip pop d2">顏色＝蘋果酸濃度 (g/L)</div>
+        <div class="lchip anim d3">高蘋果酸的酒聚在某一側</div>
+        <div class="lchip anim d4" style="border-left:8px solid var(--coral);"><b class="hlc">沒看過數值</b>，方向卻對上濃度</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-9" data-slide="9">
+    <div class="chapter-chip"><span>09</span> / 14 — 機制</div>
+    <div class="kick">負荷量回連 ppm</div>
+    <div class="slide-title">負荷量說的是化學位移</div>
+    <div class="content-area" style="gap:50px;">
+      <div class="figpanel anim d1"><img src="../../python/figures/nm05_pca_loadings.png" alt="loadings"></div>
+      <div class="lead anim d2" style="max-width:480px;">
+        PC1 負荷量的高峰，對應到具體的化學位移——大峰在<b class="hl">乙醇的 CH₃、CH₂</b>，其他<b class="hlc">有機酸與糖</b>的區段也有貢獻。負荷量把「方向」翻譯回化學語言。
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-10" data-slide="10">
+    <div class="chapter-chip"><span>10</span> / 14 — 化學</div>
+    <div class="kick">ppm = 分子的地址</div>
+    <div class="slide-title">每種化合物，固定的 ppm 郵遞區號</div>
+    <div class="content-area">
+      <div class="bigchips">
+        <div class="bigchip teal pop d1"><b>1.17</b><span>乙醇 CH₃</span></div>
+        <div class="bigchip teal pop d2"><b>3.65</b><span>乙醇 CH₂</span></div>
+        <div class="bigchip pop d3"><b>2.96</b><span>蘋果酸 CH₂</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-11" data-slide="11">
+    <div class="chapter-chip"><span>11</span> / 14 — 定位</div>
+    <div class="kick">認清 PCA 的定位</div>
+    <div class="slide-title">PCA 是非監督的</div>
+    <div class="content-area">
+      <div class="cards3">
+        <div class="card anim d1"><h4>非監督</h4><p>不需要任何標籤，只看 NMR 光譜本身。</p></div>
+        <div class="card anim d2"><h4>擅長</h4><p>探索結構、分群、看主要變異來源。</p></div>
+        <div class="card coral anim d3"><h4>不做</h4><p>不直接預測蘋果酸含量的數值。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-12" data-slide="12">
+    <div class="chapter-chip"><span>12</span> / 14 — 收束</div>
+    <div class="kick">NMR PCA 探索流程全圖</div>
+    <div class="slide-title">光譜 → bucketing → PCA → 三產出</div>
+    <div class="content-area">
+      <svg width="1400" height="420" viewBox="0 0 1400 420">
+        <defs><marker id="g" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8a8270"/></marker></defs>
+        <g class="pop d1"><rect x="20" y="170" width="230" height="90" rx="14" fill="#F2EDDC" stroke="#D9D2BE" stroke-width="2"/><text x="135" y="215" text-anchor="middle" font-size="28" font-weight="900" fill="#1A1A1A" font-family="GenSeki TW">NMR 光譜</text></g>
+        <line class="draw d2" x1="250" y1="215" x2="320" y2="215" stroke="#8a8270" stroke-width="3" marker-end="url(#g)"/>
+        <g class="pop d2"><rect x="330" y="170" width="200" height="90" rx="14" fill="#F2EDDC" stroke="#D9D2BE" stroke-width="2"/><text x="430" y="215" text-anchor="middle" font-size="26" font-weight="900" fill="#1A1A1A" font-family="GenSeki TW">bucketing</text></g>
+        <line class="draw d3" x1="530" y1="215" x2="600" y2="215" stroke="#8a8270" stroke-width="3" marker-end="url(#g)"/>
+        <g class="pop d3"><rect x="610" y="165" width="190" height="100" rx="16" fill="var(--teal)"/><text x="705" y="227" text-anchor="middle" font-size="38" font-weight="900" fill="#fff" font-family="GenSeki TW">PCA</text></g>
+        <line class="draw d4" x1="800" y1="200" x2="910" y2="100" stroke="#8a8270" stroke-width="3" marker-end="url(#g)"/>
+        <line class="draw d4" x1="800" y1="215" x2="910" y2="215" stroke="#8a8270" stroke-width="3" marker-end="url(#g)"/>
+        <line class="draw d4" x1="800" y1="230" x2="910" y2="330" stroke="#8a8270" stroke-width="3" marker-end="url(#g)"/>
+        <g class="pop d5" font-family="GenSeki TW"><rect x="920" y="60" width="250" height="80" rx="14" fill="#F2EDDC" stroke="var(--teal)" stroke-width="2"/><text x="1045" y="110" text-anchor="middle" font-size="26" font-weight="900" fill="var(--teal)">分數 · 結構</text></g>
+        <g class="pop d5" font-family="GenSeki TW"><rect x="920" y="175" width="250" height="80" rx="14" fill="#F2EDDC" stroke="var(--coral)" stroke-width="2"/><text x="1045" y="225" text-anchor="middle" font-size="26" font-weight="900" fill="var(--coral)">負荷量 · ppm</text></g>
+        <g class="pop d6" font-family="GenSeki TW"><rect x="920" y="290" width="250" height="80" rx="14" fill="#F2EDDC" stroke="#D9D2BE" stroke-width="2"/><text x="1045" y="340" text-anchor="middle" font-size="26" font-weight="900" fill="#1A1A1A">陡坡 · 維度</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide cover slide-13" data-slide="13">
+    <div class="chapter-chip"><span>13</span> / 14 — 金句</div>
+    <h1>把 8712 個化學位移<br>壓縮成<span class="gold">看得懂的方向</span></h1>
+    <div class="uline"></div>
+    <div class="sub-l2">這，就是 PCA</div>
+  </div>
+
+  <div class="slide cover slide-14" data-slide="14">
+    <div class="chapter-chip"><span>14</span> / 14 — 完</div>
+    <h1>下一支：<span class="gold">PLS 回歸</span></h1>
+    <div class="sub-l2">用 NMR 光譜「預測」蘋果酸含量</div>
+    <div class="sig">NMR 食品分析 · PCA · 完</div>
+  </div>
+
+</div>
+<div class="subtitle-container" id="subtitle">NMR 把一支酒拆成 8712 個化學位移點</div>
+<div class="progress-bar" id="progress-bar"></div>
+<script>
+(function(){
+  const cloud=document.getElementById('cloud');
+  if(cloud){ const pts=[[300,300],[350,270],[290,330],[370,310],[330,350],[260,300],[420,260],[470,240],[520,250],[560,230],[600,210],[640,235],[400,290],[480,290]];
+    pts.forEach(([x,y],k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',16);e.setAttribute('fill',k<7?'#46327e':'#1f9e89');e.setAttribute('opacity',.85);cloud.appendChild(e);});}
+})();
+const PAGES = [
+  { i: 1, dur: 23, sub: "NMR 把一支酒拆成 8712 個化學位移點" },
+  { i: 2, dur: 24, sub: "每支酒是一條 ppm 光譜，橫軸是化學位移" },
+  { i: 3, dur: 29, sub: "乙醇高峰在 1.17 / 3.65 ppm，其餘訊號被蓋住" },
+  { i: 4, dur: 29, sub: "bucketing 消偏移，面積標準化消濃度差" },
+  { i: 5, dur: 24, sub: "PC1＝最大分散方向，PC2 與它垂直" },
+  { i: 6, dur: 22, sub: "X ≈ T·Pᵀ：分數看樣本，負荷量看 ppm" },
+  { i: 7, dur: 25, sub: "PC1=78.5%，前 3 個成分佔 95.7%" },
+  { i: 8, dur: 28, sub: "蘋果酸高低在 PC1 方向有梯度分佈" },
+  { i: 9, dur: 26, sub: "負荷量高峰對應乙醇、有機酸、糖的 ppm 位" },
+  { i: 10, dur: 25, sub: "1.17 = 乙醇 CH₃，2.96 ≈ 蘋果酸 CH₂" },
+  { i: 11, dur: 22, sub: "PCA 非監督：探索分群看結構，不做預測" },
+  { i: 12, dur: 26, sub: "光譜 → bucketing → PCA → 分數 / 負荷量 / 陡坡" },
+  { i: 13, dur: 10, sub: "PCA：把 8712 個化學位移，壓縮成看得懂方向" },
+  { i: 14, dur: 15, sub: "下一支：PLS 回歸，從 NMR 預測蘋果酸含量" }
+];
+let accum=0; const TIMINGS=PAGES.map(p=>{const s=accum;accum+=p.dur;return{i:p.i,s,e:accum,sub:p.sub};}); const TOTAL_DUR=accum;
+const slideEls=[...document.querySelectorAll('.slide')]; const subtitleEl=document.getElementById('subtitle');
+let progressBar=null; const startScreen=document.getElementById('startScreen');
+const audio=new Audio("renders/master_audio.mp3"); audio.preload="auto";
+let currentIdx=-1,virtualTime=0,lastTickTime=0,useVirtualTimer=false,isPlaying=false;
+const isRenderMode=new URLSearchParams(location.search).get('render')==='true';
+function tick(){
+  if(!isPlaying)return; let t=0;
+  if(useVirtualTimer||isRenderMode){const now=performance.now();if(lastTickTime===0)lastTickTime=now;const dt=(now-lastTickTime)/1000;lastTickTime=now;virtualTime+=dt;t=virtualTime;}
+  else{t=audio.currentTime;if(audio.paused&&t===0&&lastTickTime>0){const now=performance.now();const dt=(now-lastTickTime)/1000;lastTickTime=now;virtualTime+=dt;t=virtualTime;}else{lastTickTime=performance.now();}}
+  const pb=progressBar||(progressBar=document.getElementById('progress-bar')); if(pb)pb.style.width=(Math.min(t/TOTAL_DUR,1)*100)+'%';
+  const idx=TIMINGS.findIndex(p=>t>=p.s&&t<p.e);
+  if(idx!==-1&&idx!==currentIdx){console.log(`Slide ${idx+1} @ ${t.toFixed(2)}s`);slideEls.forEach((el,i)=>el.classList.toggle('active',i===idx));subtitleEl.textContent=TIMINGS[idx].sub;currentIdx=idx;resetSlideAnimations();}
+  if(currentIdx!==-1){const pageT=t-TIMINGS[currentIdx].s;if(pageT>=0.55)slideEls[currentIdx].classList.add('go');}
+  if(t>=TOTAL_DUR){isPlaying=false;audio.pause();slideEls.forEach(el=>el.classList.remove('active'));slideEls[slideEls.length-1].classList.add('active','go');return;}
+  requestAnimationFrame(tick);
+}
+function resetSlideAnimations(){slideEls.forEach(el=>{el.className='slide slide-'+el.getAttribute('data-slide')+(el.classList.contains('cover')?' cover':'')+(el.classList.contains('active')?' active':'');});}
+startScreen.addEventListener('click',()=>{startScreen.style.display='none';isPlaying=true;virtualTime=0;lastTickTime=performance.now();audio.currentTime=0;audio.play().catch(()=>{useVirtualTimer=true;});slideEls[0].classList.add('active');currentIdx=0;resetSlideAnimations();requestAnimationFrame(tick);});
+if(isRenderMode){startScreen.style.display='none';isPlaying=true;virtualTime=0;useVirtualTimer=true;lastTickTime=performance.now();audio.currentTime=0;setTimeout(()=>{audio.play().catch(()=>{});slideEls[0].classList.add('active');currentIdx=0;resetSlideAnimations();requestAnimationFrame(tick);},200);}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+target=malicAcid
+n=40
+best_LV=7
+RMSECV=0.191
+R2cv=0.932
+rmsecv_1LV=0.470
+ethanol_range=0.04..3.12
+top_ppm=5.99, 5.96, 5.92, 2.96
