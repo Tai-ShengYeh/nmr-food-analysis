@@ -32,9 +32,9 @@ fig, ax = plt.subplots(figsize=(8.6, 6.0))
 sc = ax.scatter(T[:, 0], T[:, 1], c=tgt, cmap="viridis", s=90, edgecolor="white", linewidth=.6)
 cb = fig.colorbar(sc, ax=ax); cb.set_label(U.TARGET_LABEL)
 ax.set_xlabel(f"PC1 ({evr[0]:.1f}%)"); ax.set_ylabel(f"PC2 ({evr[1]:.1f}%)")
-ax.set_title("PCA scores — wines spread by composition (colour = malic acid)")
+ax.set_title("PCA scores — coloured by malic acid")
 ax.axhline(0, color="#ccc", lw=.8); ax.axvline(0, color="#ccc", lw=.8)
-fig.tight_layout(); fig.savefig(os.path.join(U.FIGDIR, "nm04_pca_scores.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(U.FIGDIR, "nm04_pca_scores.png"), bbox_inches="tight"); plt.close(fig)
 
 # loadings vs ppm
 P = pca.components_
